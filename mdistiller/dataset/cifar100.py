@@ -348,7 +348,9 @@ def get_cifar100_dataloaders_strong(batch_size, val_batch_size, num_workers):
     test_set = datasets.CIFAR100(root=data_folder, download=True, train=False, transform=test_transform)
 
     train_loader = DataLoader(train_set, batch_size=batch_size, shuffle=True, num_workers=num_workers)
-    test_loader = DataLoader(test_set,batch_size=val_batch_size,shuffle=False,num_workers=1,)
+    test_loader = DataLoader(
+        test_set, batch_size=val_batch_size, shuffle=False, num_workers=min(num_workers, 1)
+    )
     return train_loader, test_loader, num_data
 
 

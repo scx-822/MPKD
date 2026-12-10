@@ -1,0 +1,96 @@
+<svg 
+  xmlns="http://www.w3.org/2000/svg" width="1000" height="745" viewBox="0 0 1000 745">
+  <defs>
+    <style>
+      text { font-family: 'Microsoft YaHei', 'SimHei', sans-serif; fill: #1F2937; }
+      .t22 { font-size: 22px; }
+      .t22b { font-size: 22px; font-weight: 700; }
+      .t20 { font-size: 20px; }
+      .head { font-size: 22px; font-weight: 700; fill: #374151; }
+      .white { fill: #FFFFFF; }
+      .gray { fill: #F3F4F6; stroke: #9CA3AF; stroke-width: 2; }
+      .blue { fill: #EAF1FA; stroke: #2F6DB5; stroke-width: 2; }
+      .blue-strong { fill: #2F6DB5; stroke: #2F6DB5; stroke-width: 2; }
+      .stage { fill: #FBFCFD; stroke: #CBD5E1; stroke-width: 2; stroke-dasharray: 10 6; }
+      .arrow { stroke: #6B7280; stroke-width: 2.5; fill: none; marker-end: url(#ah); }
+      .arrow-blue { stroke: #2F6DB5; stroke-width: 2.5; fill: none; marker-end: url(#ahb); }
+    </style>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/>
+    </marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2F6DB5"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="745" fill="#FFFFFF"/>
+  <!-- ===== Offline stage ===== -->
+  <rect x="12" y="12" width="976" height="200" rx="14" class="stage"/>
+  <text x="32" y="46" class="head">离线阶段：多中心原型构建</text>
+  <!-- Legend -->
+  <rect x="640" y="30" width="28" height="20" rx="4" class="gray"/>
+  <text x="676" y="47" class="t20">原有组件</text>
+  <rect x="800" y="30" width="28" height="20" rx="4" class="blue"/>
+  <text x="836" y="47" class="t20">本研究新增</text>
+  <rect x="43" y="72" width="154" height="110" rx="10" class="gray"/>
+  <text x="120" y="119" text-anchor="middle" class="t22">弱增强</text>
+  <text x="120" y="153" text-anchor="middle" class="t22">训练图像</text>
+  <rect x="233" y="72" width="154" height="110" rx="10" class="gray"/>
+  <text x="310" y="119" text-anchor="middle" class="t22">冻结教师</text>
+  <text x="310" y="153" text-anchor="middle" class="t22">提取特征</text>
+  <rect x="423" y="72" width="154" height="110" rx="10" class="blue"/>
+  <text x="500" y="119" text-anchor="middle" class="t22">筛选</text>
+  <text x="500" y="153" text-anchor="middle" class="t22">可靠特征</text>
+  <rect x="613" y="72" width="154" height="110" rx="10" class="blue"/>
+  <text x="690" y="119" text-anchor="middle" class="t22">逐类球面</text>
+  <text x="690" y="153" text-anchor="middle" class="t22">K-Means</text>
+  <rect x="803" y="72" width="154" height="110" rx="10" class="blue-strong"/>
+  <text x="880" y="119" text-anchor="middle" class="t22b white">多中心原型库</text>
+  <text x="880" y="152" text-anchor="middle" class="t20 white">每类K个中心</text>
+  <path d="M197,127 L231,127" class="arrow"/>
+  <path d="M387,127 L421,127" class="arrow"/>
+  <path d="M577,127 L611,127" class="arrow"/>
+  <path d="M767,127 L801,127" class="arrow"/>
+  <!-- ===== Online stage ===== -->
+  <rect x="12" y="272" width="976" height="460" rx="14" class="stage"/>
+  <text x="32" y="306" class="head">在线阶段：强视图蒸馏目标修正</text>
+  <!-- Prototype bank link -->
+  <path d="M880,182 L880,248 L382,248 L382,333" class="arrow-blue"/>
+  <text x="631" y="239" text-anchor="middle" class="t20" style="fill:#1F4E89">原型库（训练中保持固定）</text>
+  <!-- Main line -->
+  <rect x="32" y="335" width="180" height="110" rx="10" class="gray"/>
+  <text x="122" y="381" text-anchor="middle" class="t22">强视图</text>
+  <text x="122" y="415" text-anchor="middle" class="t22">冻结教师</text>
+  <rect x="282" y="335" width="200" height="110" rx="10" class="blue"/>
+  <text x="382" y="381" text-anchor="middle" class="t22b">原型匹配</text>
+  <text x="382" y="414" text-anchor="middle" class="t20">得到原型分布</text>
+  <rect x="542" y="335" width="240" height="110" rx="10" class="blue-strong"/>
+  <text x="662" y="368" text-anchor="middle" class="t22b white">目标修正</text>
+  <text x="662" y="399" text-anchor="middle" class="t20 white">按 α 融合原型分布</text>
+  <text x="662" y="427" text-anchor="middle" class="t20 white">与强视图预测</text>
+  <rect x="842" y="335" width="130" height="110" rx="10" class="gray"/>
+  <text x="907" y="381" text-anchor="middle" class="t22">学生模型</text>
+  <text x="907" y="414" text-anchor="middle" class="t20">强视图蒸馏</text>
+  <path d="M212,390 L280,390" class="arrow"/>
+  <text x="247" y="379" text-anchor="middle" class="t20">特征</text>
+  <path d="M482,390 L540,390" class="arrow"/>
+  <path d="M782,390 L840,390" class="arrow"/>
+  <!-- Strong-view prediction to target -->
+  <path d="M172,445 L172,482 L602,482 L602,447" class="arrow"/>
+  <text x="387" y="472" text-anchor="middle" class="t20">强视图预测</text>
+  <!-- Gate -->
+  <rect x="542" y="512" width="240" height="110" rx="10" class="blue"/>
+  <text x="662" y="545" text-anchor="middle" class="t22b">样本级门控</text>
+  <text x="662" y="576" text-anchor="middle" class="t20">不确定性 · 一致性</text>
+  <text x="662" y="604" text-anchor="middle" class="t20">增益 · 集中度</text>
+  <path d="M722,512 L722,447" class="arrow-blue"/>
+  <text x="740" y="488" class="t22b" style="fill:#1F4E89; font-style: italic;">α</text>
+  <!-- Weak view -->
+  <rect x="32" y="522" width="180" height="90" rx="10" class="gray"/>
+  <text x="122" y="558" text-anchor="middle" class="t22">弱视图</text>
+  <text x="122" y="592" text-anchor="middle" class="t22">冻结教师</text>
+  <path d="M212,567 L540,567" class="arrow"/>
+  <text x="377" y="556" text-anchor="middle" class="t20">弱视图预测</text>
+  <!-- Difference note -->
+  <rect x="32" y="652" width="936" height="60" rx="10" fill="#FFF7ED" stroke="#E07B39" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="500" y="689" text-anchor="middle" class="t20">与CRLD的区别：只将强视图蒸馏目标由教师强视图预测替换为修正目标，其余损失不变</text>
+</svg>

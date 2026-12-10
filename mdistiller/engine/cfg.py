@@ -237,6 +237,7 @@ CFG.CRLD.PROTO_GATE_CONFIDENCE = True
 # its original loss parameters; non-None fields below are optional overrides.
 CFG.MPKD = CN()
 CFG.MPKD.BASE_METHOD = "KD"
+CFG.MPKD.TRAIN_VIEW = "both"
 # None lets the compatibility adapter inherit the selected KD/DKD/NKD value.
 CFG.MPKD.CE_WEIGHT = None
 CFG.MPKD.KD_WEIGHT = None

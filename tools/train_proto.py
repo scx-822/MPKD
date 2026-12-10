@@ -1168,6 +1168,11 @@ class MPKD_CRLD(Distiller):
             )
 
         self.proto_enabled = bool(getattr(method_cfg, 'PROTO_ENABLED', True))
+        self.train_view = getattr(method_cfg, "TRAIN_VIEW", "both")
+        if self.train_view not in {"both", "weak", "strong"}:
+            raise ValueError("MPKD.TRAIN_VIEW must be both, weak, or strong.")
+        if self.proto_enabled and self.train_view != "both":
+            raise ValueError("Single-view ablations require prototype correction to be disabled.")
         self.proto_fusion_mode = str(
             getattr(method_cfg, 'PROTO_FUSION_MODE', 'gated')
         ).lower()
@@ -1224,6 +1229,21 @@ class MPKD_CRLD(Distiller):
 
     def forward_train(self, image, target, epoch=0, **kwargs):
         image_weak, image_strong = image
+        if self.train_view != "both":
+            weak = self.train_view == "weak"
+            view = image_weak if weak else image_strong
+            threshold = self.tau_w if weak else self.tau_s
+            with torch.no_grad():
+                teacher_logits, _ = split_logits_and_pooled_feature(self.teacher(view))
+                mask = teacher_logits.softmax(dim=1).amax(dim=1).ge(threshold)
+                soft_target = (teacher_logits / self.temperature).softmax(dim=1)
+            student_logits, _ = split_logits_and_pooled_feature(self.student(view))
+            return student_logits, {
+                "loss_ce": self.ce_loss_weight * F.cross_entropy(student_logits, target),
+                "loss_kd_wv": self.wv_loss_weight * (
+                    self._soft_target_kd(student_logits, soft_target) * mask
+                ).mean(),
+            }
 
         # Teacher inference and entropy-based strong-view unreliability.
         with torch.no_grad():
@@ -1378,10 +1398,12 @@ def append_method_metadata(
             "prototype correction."
         )
     if not proto_enabled:
-        relationship = (
-            "the selected two-view distillation method without prototype "
-            "correction"
-        )
+        view = getattr(method_cfg, "TRAIN_VIEW", "both")
+        relationship = {
+            "weak": "Weak-view supervised classification and within-view distillation",
+            "strong": "Strong-view supervised classification and within-view distillation",
+            "both": "The selected two-view distillation method without prototype correction",
+        }[view]
     if ablation_mode is not None:
         ablation_description = ABLATION_MODE_SPECS[ablation_mode]["description"]
     elif cfg.DISTILLER.TYPE == "MPKD":
@@ -1396,6 +1418,7 @@ def append_method_metadata(
             f"relationship: {relationship.rstrip('.')}.\n",
             f"ablation_mode: {ablation_mode or 'none'}\n",
             f"ablation_description: {ablation_description}\n",
+            f"train_view: {getattr(method_cfg, 'TRAIN_VIEW', 'both')}\n",
             f"prototype_enabled: {proto_enabled}\n",
             f"prototype_fusion_mode: {getattr(method_cfg, 'PROTO_FUSION_MODE', 'gated')}\n",
             f"prototype_aggregation: {getattr(method_cfg, 'PROTO_AGGREGATION', 'logmeanexp')}\n",
@@ -1526,6 +1549,9 @@ def main(cfg, resume, proto_scan=False, proto_scan_temps=None,
         else BASELINE_DISPLAY_NAME
     )
     method_cfg = get_proto_method_cfg(cfg)
+    train_view = getattr(method_cfg, "TRAIN_VIEW", "both")
+    if train_view != "both" and (cfg.DISTILLER.TYPE != "MPKD_CRLD" or method_cfg.PROTO_ENABLED):
+        raise ValueError("Single-view ablations require MPKD_CRLD with prototype correction disabled.")
 
     cfg.defrost()
     cfg.LOG.SAVE_CHECKPOINT_FREQ = 9999
@@ -1699,8 +1725,7 @@ def main(cfg, resume, proto_scan=False, proto_scan_temps=None,
         ))
     else:
         print(log_msg(
-            "Ablation A: prototype construction and correction are disabled; "
-            "all original CRLD baseline losses remain unchanged.",
+            f"Prototype construction and correction are disabled; training views: {train_view}.",
             "INFO",
         ))
     distiller = distiller_dict[cfg.DISTILLER.TYPE](

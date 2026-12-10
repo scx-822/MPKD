@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="830" viewBox="0 0 1000 830">
+  <defs>
+    <style>
+      text { font-family: 'Microsoft YaHei', 'SimHei', sans-serif; fill: #1F2937; }
+      .t26 { font-size: 26px; font-weight: 700; }
+      .t24 { font-size: 24px; font-weight: 700; }
+      .t22 { font-size: 22px; }
+      .t22b { font-size: 22px; font-weight: 700; }
+      .t20 { font-size: 20px; }
+      .white { fill: #FFFFFF; }
+      .c1 { fill: #1F4E89; }
+      .c2 { fill: #1F6B41; }
+      .arrow { stroke: #6B7280; stroke-width: 2.5; fill: none; marker-end: url(#ah); }
+    </style>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="830" fill="#FFFFFF"/>
+
+  <!-- Top banner -->
+  <rect x="20" y="16" width="960" height="64" rx="12" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="2"/>
+  <text x="500" y="57" text-anchor="middle" class="t26">研究主题：面向轻量图像分类的知识蒸馏</text>
+
+  <path d="M345,80 L345,110" class="arrow"/>
+  <path d="M775,80 L775,110" class="arrow"/>
+
+  <!-- Row labels -->
+  <rect x="16" y="186" width="110" height="110" rx="10" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.5"/>
+  <text x="71" y="249" text-anchor="middle" class="t22b">研究问题</text>
+  <rect x="16" y="326" width="110" height="260" rx="10" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.5"/>
+  <text x="71" y="464" text-anchor="middle" class="t22b">研究方法</text>
+  <rect x="16" y="616" width="110" height="100" rx="10" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.5"/>
+  <text x="71" y="674" text-anchor="middle" class="t22b">实验验证</text>
+
+  <!-- Column 1 -->
+  <rect x="140" y="112" width="410" height="54" rx="10" fill="#2F6DB5"/>
+  <text x="345" y="147" text-anchor="middle" class="t24 white">研究内容一</text>
+
+  <rect x="140" y="186" width="410" height="110" rx="10" fill="#EAF1FA" stroke="#2F6DB5" stroke-width="2"/>
+  <text x="345" y="233" text-anchor="middle" class="t22">强增强破坏图像中的类别线索</text>
+  <text x="345" y="267" text-anchor="middle" class="t22">教师强视图预测存在偏差</text>
+
+  <path d="M345,296 L345,324" class="arrow"/>
+
+  <rect x="140" y="326" width="410" height="260" rx="10" fill="#EAF1FA" stroke="#2F6DB5" stroke-width="2"/>
+  <text x="345" y="368" text-anchor="middle" class="t24 c1">多中心原型辅助的</text>
+  <text x="345" y="402" text-anchor="middle" class="t24 c1">强视图蒸馏目标修正</text>
+  <rect x="160" y="426" width="370" height="64" rx="8" fill="#FFFFFF" stroke="#2F6DB5" stroke-width="1.5"/>
+  <text x="345" y="466" text-anchor="middle" class="t22">① 弱视图多中心原型构建</text>
+  <rect x="160" y="506" width="370" height="64" rx="8" fill="#FFFFFF" stroke="#2F6DB5" stroke-width="1.5"/>
+  <text x="345" y="546" text-anchor="middle" class="t22">② 样本级门控目标修正</text>
+
+  <path d="M345,586 L345,614" class="arrow"/>
+
+  <rect x="140" y="616" width="410" height="100" rx="10" fill="#EAF1FA" stroke="#2F6DB5" stroke-width="2"/>
+  <text x="345" y="656" text-anchor="middle" class="t22b">强基线：CRLD</text>
+  <text x="345" y="690" text-anchor="middle" class="t20">CIFAR-100、ImageNet、CIFAR-100-C</text>
+
+  <!-- Column 2 -->
+  <rect x="570" y="112" width="410" height="54" rx="10" fill="#2E8B57"/>
+  <text x="775" y="147" text-anchor="middle" class="t24 white">研究内容二</text>
+
+  <rect x="570" y="186" width="410" height="110" rx="10" fill="#E8F4EC" stroke="#2E8B57" stroke-width="2"/>
+  <text x="775" y="233" text-anchor="middle" class="t22">类间差异小的类别判别边界模糊</text>
+  <text x="775" y="267" text-anchor="middle" class="t22">学生经蒸馏继承教师的误判</text>
+
+  <path d="M775,296 L775,324" class="arrow"/>
+
+  <rect x="570" y="326" width="410" height="260" rx="10" fill="#E8F4EC" stroke="#2E8B57" stroke-width="2"/>
+  <text x="775" y="368" text-anchor="middle" class="t24 c2">面向类间差异小类别的</text>
+  <text x="775" y="402" text-anchor="middle" class="t24 c2">教师判别增强蒸馏</text>
+  <rect x="590" y="426" width="370" height="64" rx="8" fill="#FFFFFF" stroke="#2E8B57" stroke-width="1.5"/>
+  <text x="775" y="466" text-anchor="middle" class="t22">① 类间差异小的类别对诊断</text>
+  <rect x="590" y="506" width="370" height="64" rx="8" fill="#FFFFFF" stroke="#2E8B57" stroke-width="1.5"/>
+  <text x="775" y="546" text-anchor="middle" class="t22">② 教师分类头判别增强与蒸馏</text>
+
+  <path d="M775,586 L775,614" class="arrow"/>
+
+  <rect x="570" y="616" width="410" height="100" rx="10" fill="#E8F4EC" stroke="#2E8B57" stroke-width="2"/>
+  <text x="775" y="656" text-anchor="middle" class="t22b">强基线：CRLD（原始教师）</text>
+  <text x="775" y="690" text-anchor="middle" class="t20">CIFAR-100</text>
+
+  <!-- Bottom banner -->
+  <path d="M345,716 L345,744" class="arrow"/>
+  <path d="M775,716 L775,744" class="arrow"/>
+  <rect x="20" y="746" width="960" height="64" rx="12" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="2"/>
+  <text x="500" y="787" text-anchor="middle" class="t24">目标：提升轻量学生模型的图像分类性能</text>
+</svg>

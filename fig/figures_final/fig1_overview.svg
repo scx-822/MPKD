@@ -56,25 +56,25 @@
 
   <rect x="140" y="616" width="410" height="100" rx="10" fill="#EAF1FA" stroke="#2F6DB5" stroke-width="2"/>
   <text x="345" y="656" text-anchor="middle" class="t22b">强基线：CRLD</text>
-  <text x="345" y="690" text-anchor="middle" class="t20">CIFAR-100、ImageNet、CIFAR-100-C</text>
+  <text x="345" y="690" text-anchor="middle" class="t20">CIFAR-100、Tiny-ImageNet、ImageNet</text>
 
   <!-- Column 2 -->
   <rect x="570" y="112" width="410" height="54" rx="10" fill="#2E8B57"/>
   <text x="775" y="147" text-anchor="middle" class="t24 white">研究内容二</text>
 
   <rect x="570" y="186" width="410" height="110" rx="10" fill="#E8F4EC" stroke="#2E8B57" stroke-width="2"/>
-  <text x="775" y="233" text-anchor="middle" class="t22">类间差异小的类别判别边界模糊</text>
+  <text x="775" y="233" text-anchor="middle" class="t22">易混淆类别判别边界模糊</text>
   <text x="775" y="267" text-anchor="middle" class="t22">学生经蒸馏继承教师的误判</text>
 
   <path d="M775,296 L775,324" class="arrow"/>
 
   <rect x="570" y="326" width="410" height="260" rx="10" fill="#E8F4EC" stroke="#2E8B57" stroke-width="2"/>
-  <text x="775" y="368" text-anchor="middle" class="t24 c2">面向类间差异小类别的</text>
-  <text x="775" y="402" text-anchor="middle" class="t24 c2">教师判别增强蒸馏</text>
+  <text x="775" y="368" text-anchor="middle" class="t24 c2">面向易混淆类别的</text>
+  <text x="775" y="402" text-anchor="middle" class="t24 c2">知识蒸馏</text>
   <rect x="590" y="426" width="370" height="64" rx="8" fill="#FFFFFF" stroke="#2E8B57" stroke-width="1.5"/>
-  <text x="775" y="466" text-anchor="middle" class="t22">① 类间差异小的类别对诊断</text>
+  <text x="775" y="466" text-anchor="middle" class="t22">① 易混淆类别对诊断</text>
   <rect x="590" y="506" width="370" height="64" rx="8" fill="#FFFFFF" stroke="#2E8B57" stroke-width="1.5"/>
-  <text x="775" y="546" text-anchor="middle" class="t22">② 教师分类头判别增强与蒸馏</text>
+  <text x="775" y="546" text-anchor="middle" class="t22">② 教师分类头调整</text>
 
   <path d="M775,586 L775,614" class="arrow"/>
 
